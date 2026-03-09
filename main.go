@@ -35,18 +35,16 @@ func loadConfig() Config {
 
 func downloadMP3(query string) {
 
-	search := "ytsearch1:" + query
-
 	cmd := exec.Command(
 		"yt-dlp",
-		search,
+		"ytsearch1:"+query,
 		"-x",
 		"--audio-format", "mp3",
 		"--audio-quality", "0",
 		"--embed-thumbnail",
-		"--add-metadata",
 		"--convert-thumbnails", "jpg",
-		"-o", "%(artist)s - %(title)s.%(ext)s",
+		"--add-metadata",
+		"--extractor-args", "youtube:player_client=android",
 	)
 
 	cmd.Stdout = os.Stdout
